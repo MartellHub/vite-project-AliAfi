@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 // icons
 
-function Card() {
+function Card({ item }: { item: any }) {
   const [likeState, setLikeState] = useState();
   const [saveState, setSaveState] = useState();
   const [commentState, setCommentState] = useState();
@@ -11,7 +11,6 @@ function Card() {
   const handleLike = () => {
     alert('Liked');
   };
-
   const handleSave = () => {
     alert('Saved');
   };
@@ -27,9 +26,9 @@ function Card() {
       <div className='flex flex-col bg-gray-800/20 rounded-t-3xl aspect-9/16 max-w-[1080] w-[50%] shadow-2xl shadow-gray-800'>
         {/* picture */}
         <img
-          src='../public/demo-img.jpg'
-          alt='Sale Item'
-          className='h-full w-full object-cover rounded-t-3xl'
+          src={item.imageUrl}
+          alt={item.name}
+          className='h-full w-full object-cover rounded-t-3xl max-w-1080'
         />
         <div className='flex justify-between p-4 bg-white rounded-b-3xl items-center'>
           {/* save */}
